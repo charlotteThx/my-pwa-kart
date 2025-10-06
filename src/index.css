@@ -1,11 +1,22 @@
+/* ====== Variables y tipografía base ====== */
 :root {
+  /* color de marca = theme_color del manifest */
+  --brand: #ff0000;
+
+  /* Paleta oscura por defecto (se adapta en modo claro abajo) */
+  --bg: #111315;
+  --surface: #181a1e;
+  --text: #e9eef3;
+  --muted: #98a1ab;
+  --border: #23262b;
+
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: var(--text);
+  background-color: var(--bg);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -13,56 +24,143 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+/* Reset mínimo */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+
+/* ====== App Shell ====== */
+.app {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header | main | footer */
+  background: var(--bg);
+  color: var(--text);
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+/* Fondo decorativo sutil */
+.app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 0% -10%, color-mix(in oklab, var(--brand) 12%, transparent), transparent),
+    radial-gradient(900px 500px at 120% 10%, color-mix(in oklab, var(--brand) 10%, transparent), transparent);
+  opacity: .35;
+  z-index: 0;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.app-header, .app-main, .app-footer { position: relative; z-index: 1; }
+
+.app-header, .app-footer {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.app-footer { border-bottom: none; border-top: 1px solid var(--border); }
+
+.app-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .75rem; padding: .75rem 1rem;
 }
 
+.brand { display: flex; align-items: center; gap: .5rem; }
+.app-title { margin: 0; font-size: 1.15rem; color: var(--brand); }
+
+.app-nav { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.app-nav button, .app-nav a {
+  padding: .45rem .85rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px; /* pills */
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s, box-shadow .15s ease;
+}
+.app-nav button:hover, .app-nav a:hover { border-color: var(--brand); color: var(--brand); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+.app-nav .active, .app-nav button[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: color-mix(in oklab, var(--brand) 22%, transparent);
+  color: var(--brand);
+}
+
+.app-main { padding: 1rem; }
+.container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 0.25rem; }
+
+/* ====== Hero y tarjetas ====== */
+.hero {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--brand) 10%, transparent) 0%, transparent 100%),
+    var(--surface);
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.card {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+/* ====== Tipografía ====== */
+h1 { font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.2; margin: .25rem 0; }
+h2 { font-size: clamp(1.2rem, 1.8vw, 1.35rem); line-height: 1.3; margin: .25rem 0 .5rem; }
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ====== Botones ====== */
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background: #1a1f24;
+  color: var(--text);
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: border-color 0.2s, transform 0.06s ease, box-shadow .15s ease;
 }
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+button:hover { border-color: var(--brand); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+button:active { transform: translateY(1px); }
+button:focus, button:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--brand) 50%, transparent);
+  outline-offset: 2px;
 }
 
+.btn-primary {
+  border-color: color-mix(in oklab, var(--brand) 40%, var(--border));
+  background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 30%, #0b0b0b), #0f1519);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 45%, #0b0b0b), #111820);
+}
+
+/* Logos / imágenes */
+.logos { display: flex; gap: 1rem; align-items: center; margin: .5rem 0 1rem; }
+.logo { height: 68px; will-change: filter; transition: filter 0.25s; }
+.logo.react { filter: drop-shadow(0 0 0 transparent); }
+
+/* ====== Modo claro ====== */
 @media (prefers-color-scheme: light) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #213547;
+    --muted: #6b7280;
+    --border: #e5e7eb;
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+  .app-nav button, .app-nav a { background: #fff; }
+  button { background: #f7f7f7; color: #213547; }
+}
+
+/* ====== Accesibilidad ====== */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
 }

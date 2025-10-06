@@ -1,10 +1,15 @@
-#root {
+/* #root {
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
 }
 
+.logos { 
+  display:flex; 
+  gap:1rem; 
+  align-items:center; 
+}
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -33,10 +38,65 @@
   }
 }
 
+.app { 
+  display: grid; 
+  grid-template-rows: auto 1fr auto; 
+  min-height: 100dvh; 
+}
+.app-header, .app-footer { 
+  background:#fff; 
+  border-bottom:1px solid #eee; 
+}
+.app-footer { 
+  border-top:1px solid #eee; 
+  border-bottom:none; 
+}
+.app-header { 
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between; 
+  padding:.75rem 1rem; 
+}
+.brand { 
+  display:flex; 
+  align-items:center; 
+  gap:.5rem; 
+}
+.app-title { 
+  font-size:1.1rem; 
+  margin:0; 
+}
+.app-nav { 
+  display:flex; 
+  gap:.5rem; 
+  align-items:center; 
+}
+.app-nav button, .app-nav a { 
+  padding:.45rem .7rem; 
+  border:1px solid #e5e7eb; 
+  border-radius:8px; 
+  background:#fff; 
+  cursor:pointer; 
+  text-decoration:none; 
+  color:#111; 
+}
+.app-nav .active, .app-nav button[aria-pressed="true"] { 
+  border-color:#ff0000; 
+  color:#ff0000; 
+}
+.app-main { 
+  padding:1rem; 
+}
+
 .card {
-  padding: 2em;
+  margin-top:1rem; 
+  padding:1rem; 
+  border:1px solid #e5e7eb; 
+  border-radius:12px; 
+  background:#fff;
 }
 
 .read-the-docs {
   color: #888;
 }
+ */
