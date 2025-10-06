@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sin conexión</title>
+    <meta name="theme-color" content="#ff0000" />
+    <style>
+      :root {
+        --brand: #ff0000;
+        --text: #213547;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --bg: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+      }
+      .card {
+        width: 100%;
+        max-width: 560px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.25rem;
+        background: #fff;
+        box-shadow: 0 10px 28px rgba(0,0,0,.08);
+      }
+      h1 { margin: 0 0 .5rem; font-size: 1.6rem; color: var(--brand); }
+      p { margin: .25rem 0; color: var(--muted); }
+      .actions { margin-top: 1rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+      a, button {
+        padding: .6rem .9rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #f7f7f7;
+        color: var(--text);
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color .2s, transform .05s ease;
+      }
+      a:hover, button:hover { border-color: var(--brand); color: var(--brand); }
+      a:active, button:active { transform: translateY(1px); }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main" aria-labelledby="offline-title">
+      <h1 id="offline-title">Estás sin conexión</h1>
+      <p>No pudimos cargar esta página. Revisa tu conexión e inténtalo de nuevo.</p>
+      <div class="actions">
+        <button type="button" onclick="location.reload()">Reintentar</button>
+        <a href="/">Ir al inicio</a>
+      </div>
+    </main>
+  </body>
+</html>
